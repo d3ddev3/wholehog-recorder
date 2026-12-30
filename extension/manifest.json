@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Whole Hog Recorder",
+  "version": "2.5.0",
+  "description": "Records your play on game.playwholehog.com, and nothing else. Everything stays on this PC.",
+  "minimum_chrome_version": "125",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnttaUn0gA3x3DFSU1QklRc6lF2yprAvQudBEDEIEBzYsYRxvJAIpiCELsp3nXOkrrKm07l0/l1F18IwXyZK5A2rQ2MVEEL3CyQMY6guKgsqkqkUo4jIsEQJ4XV6QxUSrlTyLB5fMJ+TK/KkxpeCH9M11SmlYBEZ7UGC3VFNn8EJOIB0Gy8bN1RZWSicVZ3URxpe71ihosHm8OyJEYygNwhb/cu+CXYaAcVKdIZqNk62oNSeyF5+kiubwVNpoKLRHJTuLcaTgNpRxpGx+9cN9KCiUjzwIv4RwTpvSJ5cvj+N0HN0hq4dg7Agp36KgKhnOqBbAp0xW5VdV/AA4DVSz7wIDAQAB",
+  "host_permissions": [
+    "https://game.playwholehog.com/*"
+  ],
+  "optional_permissions": [
+    "tabCapture",
+    "downloads"
+  ],
+  "commands": {
+    "hud": {
+      "suggested_key": {
+        "default": "Alt+H"
+      },
+      "description": "Take the HUD into the picture, or out again"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Whole Hog: show clips"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; media-src blob:; connect-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://game.playwholehog.com/*"
+      ],
+      "js": [
+        "sound.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://game.playwholehog.com/*"
+      ],
+      "js": [
+        "moments.js",
+        "recorder.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "store.html"
+      ],
+      "matches": [
+        "https://game.playwholehog.com/*"
+      ]
+    }
+  ]
+}

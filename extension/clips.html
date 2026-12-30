@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Whole Hog: Clips</title><link rel="stylesheet" href="clips.css"></head>
+<body>
+<header><h1>Whole Hog: Clips</h1><p id="space"></p></header>
+<section id="keys">
+  <p><kbd>F8</kbd> mark this moment and save the last minutes</p>
+  <p><kbd>Shift</kbd> + <kbd>F8</kbd> recording off or on</p>
+  <p><kbd>Alt</kbd> + <kbd>H</kbd> take HUD, map and menus into the picture, or out again. Other players' names are then visible.</p>
+  <p><kbd>Shift</kbd> + <kbd>F9</kbd> in the game: tests for a minute which way of recording slows the game least, and sets it. Do this once.</p>
+  <p id="ask"><button type="button" id="grant">Unlock Alt+H</button> <span id="granttext"></span></p>
+</section>
+<form id="settings">
+  <label><input type="checkbox" name="auto"> Record by itself</label>
+  <label><input type="checkbox" name="sound"> With game sound</label>
+  <label>F8 saves the last <select name="minutes"><option value="1">1 minute</option><option value="2">2 minutes</option><option value="5">5 minutes</option></select></label>
+  <label>Picture <select name="picture"><option value="sharp">sharp: full size, 30 fps</option><option value="smooth">smooth: 1920 wide, 60 fps</option><option value="other" hidden>from the test</option></select></label>
+  <label>At most <select name="limitGb"><option value="2">2 GB</option><option value="5">5 GB</option><option value="10">10 GB</option><option value="20">20 GB</option><option value="50">50 GB</option></select></label>
+  <fieldset><label>Save by itself <select name="mode"><option value="moments">short clips of the moments below</option><option value="all">everything I play, no key needed</option><option value="f8">nothing, only with F8</option></select></label> <span id="modetext"></span></fieldset>
+  <fieldset id="which"><b>Moments:</b>
+    <label><input type="checkbox" name="m_kill"> kills</label><label><input type="checkbox" name="m_assist"> assists</label>
+    <label><input type="checkbox" name="m_shooting"> heavy shooting</label><label><input type="checkbox" name="m_death"> being hit and deaths</label>
+    <label><input type="checkbox" name="m_revive"> revives, as medic or as the one on the ground</label>
+    <label><input type="checkbox" name="m_respawn"> respawns</label><label><input type="checkbox" name="m_heal"> healing</label>
+    <label><input type="checkbox" name="m_build"> building and digging</label><label><input type="checkbox" name="m_deliver"> deliveries</label>
+    <label><input type="checkbox" name="m_capture"> towns captured</label><label><input type="checkbox" name="m_defuse"> charges defused</label></fieldset>
+</form>
+<p id="move"><button type="button" id="moveall">Save all in one file and empty the list</button> <span id="movetext"></span></p>
+<main id="clips"></main>
+<footer><p id="measured"></p><p id="card-facts"></p></footer>
+<template id="card"><article>
+  <div class="screen"><button class="play" type="button">Watch</button></div>
+  <div class="facts"><span class="event"></span><strong class="when"></strong><span class="size"></span><span class="tech"></span></div>
+  <div class="cut">
+    <button type="button" class="from">Start here</button><button type="button" class="to">End here</button>
+    <span class="range"></span>
+  </div>
+  <div class="do">
+    <select class="scene" aria-label="Scene"><option value="">Pick a scene</option><option>tab</option><option>dig</option><option>gun</option><option>load</option><option>drive</option><option>map</option><option>unload</option><option>evening</option></select>
+    <button type="button" class="get">Download</button>
+    <label><input type="checkbox" class="keep"> Keep</label>
+    <button type="button" class="drop">Delete</button>
+  </div>
+</article></template>
+<script type="module" src="clips.js"></script>
+</body></html>

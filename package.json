@@ -1,0 +1,12 @@
+{
+  "name": "wholehog-recorder",
+  "private": true,
+  "description": "Browser extension that records your own play of Whole Hog and saves the good moments",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/run.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}
