@@ -35,6 +35,22 @@ if (process.env.PART === 'move') { // ASK=1: the browser is set to ask where to 
   const id = (await (ctx.serviceWorkers()[0] || ctx.waitForEvent('serviceworker'))).url().split('/')[2];
   const badge = () => ctx.serviceWorkers()[0].evaluate(async () => { const t = await chrome.tabs.query({}); return Promise.all(t.map((x) => chrome.action.getBadgeText({ tabId: x.id }))); });
   check('starts by itself', (await badge()).includes('REC'));
+  // The game's own buttons start 22 px below the top edge: the sign and the messages must leave them visible and clickable.
+  const free = async (when) => {
+    const area = { x: 18, y: 22, width: 240, height: 36 }, sign = (on) => page.evaluate((on) => { document.querySelector('html > div').style.display = on ? '' : 'none'; }, on);
+    const top = { x: 0, y: 0, width: 400, height: 22 }, shot = (clip) => page.screenshot({ clip });
+    const still = await page.addStyleTag({ content: '#app canvas{visibility:hidden}' });
+    const [a, b] = [await shot(area), await shot(top)]; await sign(false); const [c, d] = [await shot(area), await shot(top)]; await sign(true);
+    await still.evaluate((s) => s.remove());
+    check(`${when}: sign is shown`, !b.equals(d)); check(`${when}: game button not covered`, a.equals(c));
+    const n = await page.evaluate(() => window.pressed); await page.mouse.click(60, 30); check(`${when}: game button takes the click`, await page.evaluate(() => window.pressed) === n + 1);
+  };
+  if (!process.env.PART || process.env.PART === 'sign') await free('recording');
+  if (process.env.PART === 'sign') {
+    await page.keyboard.press('Shift+F8'); await sleep(500); await page.screenshot({ path: `${out}/sign-off.png` }); await free('message');
+    await page.keyboard.press('Shift+F8'); await sleep(500); await page.screenshot({ path: `${out}/sign-on.png` });
+    console.log('log', log); await ctx.close(); server.close(); process.exit(bad ? 1 : 0);
+  }
   if (process.env.PART === 'key') return key(ctx, page, id, log, server);
   if (process.env.PART === 'moments') return moments(ctx, page, id, log, server);
   if (process.env.PART === 'revive') return revive(ctx, page, id, log, server);

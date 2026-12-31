@@ -14,10 +14,12 @@
   host.style.cssText = 'all:initial;position:fixed;inset:0;pointer-events:none;z-index:2147483647';
   const root = host.attachShadow({ mode: 'closed' });
   root.innerHTML = `<style>
-    div{position:fixed;left:12px;top:12px;font:600 12px/1.4 system-ui,sans-serif;color:#fff;background:#000a;border-radius:4px;padding:3px 8px}
-    #sign::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#e33;margin-right:6px}
-    #sign.off::before{background:#999} #note{top:40px;max-width:340px} [hidden]{display:none} iframe{display:none}
-  </style><div id="sign" hidden></div><div id="note" hidden></div>`;
+    /* The game's buttons start 22 px below the top edge. Sign and message share one line of 18 px above them. */
+    #bar{position:fixed;left:4px;top:2px;right:4px;display:flex;align-items:flex-start;gap:4px}
+    #sign,#note{font:600 11px/16px system-ui,sans-serif;color:#fff;background:#000a;border-radius:4px;padding:1px 7px} #sign{flex:none}
+    #sign::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e33;margin-right:5px}
+    #sign.off::before{background:#999} [hidden]{display:none} iframe{display:none}
+  </style><div id="bar"><div id="sign" hidden></div><div id="note" hidden></div></div>`;
   const sign = root.getElementById('sign'), note = root.getElementById('note');
   let noteTimer = 0;
   function say(text, ms = 4000) {

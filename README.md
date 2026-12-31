@@ -56,7 +56,7 @@ node test/run.cjs <path to chrome> out
 PART=moments node test/run.cjs <path to chrome> out
 ```
 
-`PART` can be `moments`, `revive`, `all`, `move`, `limits`, `key` or `speed`. The out folder is emptied at each start.
+`PART` can be `sign`, `moments`, `revive`, `all`, `move`, `limits`, `key` or `speed`. The out folder is emptied at each start.
 
 ### For the game's developer
 

@@ -25,6 +25,7 @@ window.speak = () => { const d = new AudioDecoder({ output: (x) => x.close(), er
 
 // The same nodes and words the game uses for its messages
 const $ = (q) => document.querySelector(q);
+window.pressed = 0; $('#menu').onclick = () => { window.pressed++; };
 window.kill = (head) => { const i = document.createElement('i'); if (head) i.className = 'head'; $('#mid .skulls').append(i); };
 window.line = (text) => { const p = document.createElement('p'); p.innerHTML = '<span></span><i>+10</i>'; $('#mid .lines').append(p); p.firstElementChild.textContent = text; setTimeout(() => p.remove(), 3000); };
 window.shoot = () => $('#ammo .rounds i:not(.x)').classList.add('x');
